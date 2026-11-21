@@ -30,22 +30,42 @@ class TransactionDOM {
 
   addTransactionNode(id, item) {
     
-    const transactionDiv = document.createElement('div');
-    transactionDiv.setAttribute("id", id);
-
-    const h3TransactionTxt = document.createElement('h3');
-    h3TransactionTxt.textContent = this.GetTransactionTxt(item);
-
-    const h3TransactionTypeTxt = document.createElement('h3');
-    h3TransactionTypeTxt.textContent = this.GetTypeTxt(item);
+    const headerTable = document.createElement('div');
+    headerTable.setAttribute("class", "headerTable");
     
-    const h3TransactionCategorieTxt = document.createElement('h3');
-    h3TransactionCategorieTxt.textContent = this.GetCategorieTxt(item);
+    const typeSpan = document.createElement('span');
+    typeSpan.textContent = "Type"
+    const categorySpan = document.createElement('span');
+    categorySpan.textContent = "Category"
+    const valueSpan = document.createElement('span');
+    valueSpan.textContent = '$'
 
-    transactionDiv.appendChild(h3TransactionTxt);
-    transactionDiv.appendChild(h3TransactionTypeTxt);
-    transactionDiv.appendChild(h3TransactionCategorieTxt);
-    historicSection.appendChild(transactionDiv);
+    const rowTable = document.createElement('div');
+    rowTable.setAttribute('id', id);
+    rowTable.setAttribute('class', 'rowTable')
+    if (item.type === "income") {
+      rowTable.style.backgroundColor = "#34D399";
+    } else {
+      rowTable.style.backgroundColor = "#FB7185";
+    }
+
+    const spanTypeTxt = document.createElement('span');
+    spanTypeTxt.textContent = this.GetTypeTxt(item);
+    const spanCategoryTxt = document.createElement('span');
+    spanCategoryTxt.textContent = this.GetCategorieTxt(item);
+    const spanValueTxt = document.createElement('span');
+    spanValueTxt.textContent = this.GetTransactionTxt(item);
+    
+    
+    headerTable.appendChild(typeSpan);
+    headerTable.appendChild(categorySpan);
+    headerTable.appendChild(valueSpan);
+    
+    rowTable.appendChild(spanTypeTxt);
+    rowTable.appendChild(spanCategoryTxt);
+    rowTable.appendChild(spanValueTxt);
+    historicSection.appendChild(headerTable);
+    historicSection.appendChild(rowTable);
   }
 
   GetBalanceTxt() {
@@ -60,17 +80,18 @@ class TransactionDOM {
     return `$${transactionMap.GetExpenseValue()}`;
   }
   
-  GetTransactionTxt(item) {
-    return `R$${item.value}`;
-  }
-
   GetTypeTxt(item) {
-    return `Type: ${item.type}`;
+    return `${item.type}`;
+  }
+  
+  GetCategorieTxt(item) {
+    return `${item.categorie}`;
+  }
+  
+  GetTransactionTxt(item) {
+    return `$${item.value}`;
   }
 
-  GetCategorieTxt(item) {
-    return `Categorie: ${item.categorie}`;
-  }
 }
 
 const transactionMap = new TransactionMap();
@@ -130,20 +151,19 @@ expenseBtn.addEventListener("click", () => {
 })
 
 numpadDiv.addEventListener('click', (event) => {
-  const buttonValue = event.target.value;
-  const currentValue = transactionValueTxt.textContent;
-  
-  if (buttonValue === "confirmBtn" || buttonValue === "removeBtn" || currentValue.length >= 15) {
-    return;
-  }
-  
-  if (currentValue === '0') {
-    transactionValueTxt.textContent = buttonValue;
-  } else {
-    transactionValueTxt.textContent += buttonValue;
-  } 
+  if (event.target instanceof HTMLButtonElement && event.target.hasAttribute('value')) {
+    const buttonValue = event.target.value;
+    const currentValue = transactionValueTxt.textContent;
 
-})
+    if (currentValue.length < 15) {
+      if (currentValue === '0') {
+        transactionValueTxt.textContent = buttonValue;
+      } else {
+        transactionValueTxt.textContent += buttonValue;
+      }
+    }
+  }
+});
 
 removeNumBtn.addEventListener('click', () => {
   const currentValue = transactionValueTxt.textContent;
