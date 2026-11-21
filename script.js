@@ -29,43 +29,15 @@ const numpadDiv = document.querySelector("#numpad");
 class TransactionDOM {
 
   addTransactionNode(id, item) {
-    
-    const headerTable = document.createElement('div');
-    headerTable.setAttribute("class", "headerTable");
-    
-    const typeSpan = document.createElement('span');
-    typeSpan.textContent = "Type"
-    const categorySpan = document.createElement('span');
-    categorySpan.textContent = "Category"
-    const valueSpan = document.createElement('span');
-    valueSpan.textContent = '$'
+    const html = /* HTML */ `
+      <div id="${id}" class="${item.type}">
+        <span>${this.GetTypeTxt(item)}</span>
+        <span>${this.GetCategorieTxt(item)}</span>
+        <span>${this.GetTransactionTxt(item)}</span>
+      </div>
+    `;
 
-    const rowTable = document.createElement('div');
-    rowTable.setAttribute('id', id);
-    rowTable.setAttribute('class', 'rowTable')
-    if (item.type === "income") {
-      rowTable.style.backgroundColor = "#34D399";
-    } else {
-      rowTable.style.backgroundColor = "#FB7185";
-    }
-
-    const spanTypeTxt = document.createElement('span');
-    spanTypeTxt.textContent = this.GetTypeTxt(item);
-    const spanCategoryTxt = document.createElement('span');
-    spanCategoryTxt.textContent = this.GetCategorieTxt(item);
-    const spanValueTxt = document.createElement('span');
-    spanValueTxt.textContent = this.GetTransactionTxt(item);
-    
-    
-    headerTable.appendChild(typeSpan);
-    headerTable.appendChild(categorySpan);
-    headerTable.appendChild(valueSpan);
-    
-    rowTable.appendChild(spanTypeTxt);
-    rowTable.appendChild(spanCategoryTxt);
-    rowTable.appendChild(spanValueTxt);
-    historicSection.appendChild(headerTable);
-    historicSection.appendChild(rowTable);
+    historicSection.insertAdjacentHTML('beforeend', html);
   }
 
   GetBalanceTxt() {
@@ -101,6 +73,7 @@ addBtn.addEventListener('click', () => {
   headerSection.style.display = "none";
   mainSection.style.display = "none";
   transactionSection.style.display = "block";
+  historicSection.style.display = "none";
 });
 
 incomeBtnCategories.forEach(btn => {
@@ -124,6 +97,7 @@ expenseBtnCategories.forEach(btn => {
 cancelBtn.addEventListener('click', () => {
   headerSection.style.display = "block";
   mainSection.style.display = "block";
+  historicSection.style.display = "grid";
   transactionSection.style.display = "none";
 
   ResetInput(transactionValueTxt);
@@ -195,6 +169,7 @@ confirmTransactionBtn.addEventListener('click', () => {
   headerSection.style.display = "block";
   mainSection.style.display = "block";
   transactionSection.style.display = "none";
+  historicSection.style.display = "grid";
   removeClass(expenseBtnCategories, "selected");
   removeClass(incomeBtnCategories, "selected");
   inputCardDiv.classList.add("hidden");

@@ -249,24 +249,29 @@ button.selected {
 }
 
 #historic-section {
-  display: flex;
-  flex-direction: column;
-  max-width: 350px;
-}
-
-.headerTable,
-.rowTable {
   display: grid;
   grid-template-columns: minmax(70px, 0.8fr) minmax(90px, 1.3fr) minmax(110px, auto);
-  align-items: center;
-  gap: 7px;
+  flex-direction: column;
+  max-width: 350px;
+  row-gap: 3px;
 }
 
-.headerTable {
-  padding: 10px 14px;
-  background-color: grey;
+#historic-section > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  padding: 7px;
+  border-radius: 3px
 }
 
-.rowTable {
-  padding: 10px 14px;
+#historic-section > div {
+  background-color:grey;
+}
+
+#historic-section > div.income {
+  background-color: var(--color-income);
+}
+
+#historic-section > div.expense {
+  background-color: var(--color-expense);
 }
