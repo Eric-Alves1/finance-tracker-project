@@ -125,16 +125,33 @@ expenseBtn.addEventListener("click", () => {
 })
 
 numpadDiv.addEventListener('click', (event) => {
-  if (event.target instanceof HTMLButtonElement && event.target.hasAttribute('value')) {
+  if (event.target instanceof HTMLButtonElement && (event.target.hasAttribute('value') || event.target.hasAttribute('data-action'))) {
     const buttonValue = event.target.value;
+    // currentValue can be "123+456" idk if its a problem. but i was thinking to make it different next time
     const currentValue = transactionValueTxt.textContent;
-
+    const buttonAction = event.target.dataset.action;
+    
+    if ((buttonValue === "." && currentValue.includes(".")) || (buttonAction === "add" && currentValue.includes("+"))) {
+      return;
+    }  
+    // if a comma is added the number should have only 2 numbers after the comma, length would be 4. 1,23
     if (currentValue.length < 15) {
-      if (currentValue === '0') {
+      if (currentValue === '0' && buttonValue != ".") {
         transactionValueTxt.textContent = buttonValue;
       } else {
         transactionValueTxt.textContent += buttonValue;
       }
+    }
+
+    //need two values to make a sum, return the sum, show it in transactionValueTxt and kaboom!
+    if (buttonAction == "add") {
+      transactionValueTxt.textContent += '+';
+      confirmTransactionBtn.textContent = "=";
+      
+      num1 = Number.parseFloat(firstValue);
+      num2 = Number.parseFloat(secondNumber);
+      const sumNumbers = num1 + num2;
+      transactionValueTxt.textContent = sumNumbers.toString(); 
     }
   }
 });
